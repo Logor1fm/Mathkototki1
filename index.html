@@ -1,0 +1,1616 @@
+```html
+<!DOCTYPE html>
+<html lang="kk" class="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Жоғары Математика — Емтихан Тесттері 2026-2027</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        };
+    </script>
+
+    <!-- MathJax v3 Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            chtml: {
+                scale: 1.05
+            },
+            svg: {
+                fontCache: 'global'
+            },
+            startup: {
+                typeset: false
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.14), transparent 40%),
+                        radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.12), transparent 40%),
+                        #f8fafc;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        html.dark body {
+            background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.2), transparent 40%),
+                        radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.14), transparent 40%),
+                        #0f172a;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+        }
+        html.dark .glass {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        mjx-container {
+            display: inline-block !important;
+            margin: 0 2px !important;
+            vertical-align: middle;
+        }
+        mjx-container[display="true"] {
+            display: block !important;
+            overflow-x: auto;
+            margin: 8px 0 !important;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.35); border-radius: 999px; }
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 glass border-b border-slate-200/60 dark:border-slate-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center font-bold text-xl shadow-md group-hover:scale-105 transition">
+                    ∫
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-sm sm:text-base leading-tight tracking-tight">Жоғары Математика</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">Емтихан Тесттері 2026–2027</p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openCheatSheet()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-500/30 transition">
+                    <span>📘</span> Формулалар
+                </button>
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold border border-amber-200/60 dark:border-amber-500/20">
+                    <span>⚡</span> <span id="header-xp">0 XP</span>
+                </div>
+                <button onclick="toggleTheme()" aria-label="Тақырыпты ауыстыру" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 transition">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- HOME VIEW -->
+        <section id="view-home" class="fade-in space-y-6">
+            <div class="glass rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
+                        ✓ MathJax v3 формулаларымен • GitHub Pages-ке толық дайын
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        Емтиханға заманауи әрі оңай дайындалыңыз
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                        Барлық формулалар, матрицалар, анықтауыштар, шектер және интегралдар қатесіз көрсетіледі. Өзіңізге қажетті бөлімді таңдап, тест тапсырыңыз.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 w-full md:w-auto">
+                    <button onclick="startExamMode()" class="flex-1 md:flex-none px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 hover:opacity-95 active:scale-95 transition">
+                        ⏱️ Емтихан (25 сұрақ)
+                    </button>
+                    <button onclick="openCheatSheet()" class="sm:hidden flex-1 px-4 py-3 rounded-2xl glass font-semibold text-sm text-indigo-700 dark:text-indigo-300">
+                        📘 Формулалар
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="glass rounded-2xl p-4 sm:p-5">
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Барлық сұрақ</p>
+                    <p id="stat-total" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
+                </div>
+                <div class="glass rounded-2xl p-4 sm:p-5">
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Жауап берілген</p>
+                    <p id="stat-completed" class="text-2xl sm:text-3xl font-extrabold mt-1 text-indigo-600 dark:text-indigo-400">0</p>
+                </div>
+                <div class="glass rounded-2xl p-4 sm:p-5">
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Дәлдік</p>
+                    <p id="stat-accuracy" class="text-2xl sm:text-3xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400">0%</p>
+                </div>
+                <div class="glass rounded-2xl p-4 sm:p-5">
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Серия (Streak)</p>
+                    <p id="stat-streak" class="text-2xl sm:text-3xl font-extrabold mt-1 text-amber-500">0 🔥</p>
+                </div>
+            </div>
+
+            <!-- Modes -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                <button onclick="startCategoryQuiz('all', 'Барлығы (Жаттығу)', 'practice')" class="glass rounded-2xl p-4 text-left border-2 border-indigo-500/70 hover:border-indigo-500 transition flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-lg shrink-0">🎯</div>
+                    <div>
+                        <h3 class="font-bold text-sm">Жаттығу режимі</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Дереу тексеру, түсіндірме және қателерді бірден көру.</p>
+                    </div>
+                </button>
+                <button onclick="startExamMode()" class="glass rounded-2xl p-4 text-left border-2 border-transparent hover:border-violet-400 transition flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center text-lg shrink-0">⏱️</div>
+                    <div>
+                        <h3 class="font-bold text-sm">Емтихан режимі</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">25 кездейсоқ сұрақ, 40 минут таймер, соңында нәтиже.</p>
+                    </div>
+                </button>
+                <button onclick="startWrongReview()" class="glass rounded-2xl p-4 text-left border-2 border-transparent hover:border-rose-400 transition flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-300 flex items-center justify-center text-lg shrink-0">🔁</div>
+                    <div>
+                        <h3 class="font-bold text-sm">Қателермен жұмыс</h3>
+                        <p id="wrong-count-label" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Қате кеткен сұрақтарды қайталау (0)</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Categories -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-extrabold tracking-tight">Бөлімдер бойынша тесттер</h3>
+                    <button onclick="resetProgressConfirm()" class="text-xs font-semibold text-slate-500 hover:text-rose-500 transition">Статистиканы тазалау</button>
+                </div>
+                <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- QUIZ VIEW -->
+        <section id="view-quiz" class="hidden fade-in space-y-5">
+            <div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="confirmExitQuiz()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        ← Шығу
+                    </button>
+                    <div>
+                        <p id="quiz-category-title" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide"></p>
+                        <p class="text-sm font-extrabold">Сұрақ <span id="quiz-q-index">1</span> / <span id="quiz-q-total">10</span></p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold flex items-center gap-1.5">
+                        <span>⏱️</span> <span id="quiz-timer">00:00</span>
+                    </div>
+                    <button onclick="toggleBookmark()" id="bookmark-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-500/20 transition">
+                        ☆ Белгілеу
+                    </button>
+                    <button onclick="finishQuiz()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+                        Қорытынды
+                    </button>
+                </div>
+            </div>
+
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
+                <div class="lg:col-span-3 glass rounded-3xl p-5 sm:p-7 space-y-6">
+                    <div id="quiz-question-text" class="text-base sm:text-lg font-semibold leading-relaxed"></div>
+                    <div id="quiz-options" class="space-y-3"></div>
+
+                    <div id="quiz-explanation" class="hidden rounded-2xl p-4 bg-indigo-50/90 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 text-sm">
+                        <p class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">💡 Түсіндірме:</p>
+                        <p id="quiz-explanation-text" class="text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+                        <button onclick="prevQuestion()" id="btn-prev" class="px-4 py-2.5 rounded-xl glass text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition">
+                            ← Алдыңғы
+                        </button>
+                        <p class="hidden sm:block text-xs text-slate-400">Пернелер: <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700">1–5</kbd> таңдау, <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700">Enter</kbd> келесі</p>
+                        <button onclick="nextQuestion()" id="btn-next" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 active:scale-95 transition">
+                            Келесі →
+                        </button>
+                    </div>
+                </div>
+
+                <aside class="glass rounded-3xl p-4 sm:p-5 space-y-4 h-fit">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-sm">Сұрақтар картасы</h4>
+                        <span id="nav-answered-count" class="text-xs font-semibold text-slate-500">0/0</span>
+                    </div>
+                    <div id="quiz-navigator" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+                    <div class="flex flex-wrap gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+                        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></i> Дұрыс</span>
+                        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></i> Қате</span>
+                        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block"></i> Жауапты</span>
+                        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></i> Белгілі</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- RESULTS VIEW -->
+        <section id="view-results" class="hidden fade-in space-y-6">
+            <div class="glass rounded-3xl p-6 sm:p-8 text-center space-y-4">
+                <div id="res-emoji" class="text-5xl sm:text-6xl">🎉</div>
+                <h2 id="res-title" class="text-2xl sm:text-3xl font-extrabold">Тест аяқталды!</h2>
+                <p id="res-subtitle" class="text-sm sm:text-base text-slate-500 dark:text-slate-400"></p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-3">
+                    <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 p-3">
+                        <p class="text-xs text-slate-500">Ұпай</p>
+                        <p id="res-score" class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">0/0</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 p-3">
+                        <p class="text-xs text-slate-500">Дәлдік</p>
+                        <p id="res-percent" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 p-3">
+                        <p class="text-xs text-slate-500">Жұмсалған уақыт</p>
+                        <p id="res-time" class="text-xl font-extrabold">00:00</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 p-3">
+                        <p class="text-xs text-slate-500">Алынған XP</p>
+                        <p id="res-xp" class="text-xl font-extrabold text-amber-500">+0</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 pt-4">
+                    <button onclick="goHome()" class="px-5 py-2.5 rounded-2xl glass font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        🏠 Басты бет
+                    </button>
+                    <button onclick="retryCurrentQuiz()" class="px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">
+                        🔄 Қайта тапсыру
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
+                <h3 class="font-extrabold text-base sm:text-lg">Бөлімдер бойынша талдау</h3>
+                <div id="res-breakdown" class="space-y-3"></div>
+            </div>
+
+            <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
+                <h3 class="font-extrabold text-base sm:text-lg">Жауаптарды толық тексеру</h3>
+                <div id="res-review-list" class="space-y-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FORMULA CHEAT SHEET MODAL -->
+    <div id="modal-cheatsheet" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="glass rounded-3xl w-full max-w-4xl max-h-[85vh] overflow-y-auto p-6 sm:p-8 space-y-6 fade-in">
+            <div class="flex items-center justify-between sticky top-0 bg-inherit pb-2 border-b border-slate-200/70 dark:border-slate-700/70">
+                <h3 class="text-xl font-extrabold">📘 Формулалар анықтамалығы</h3>
+                <button onclick="closeCheatSheet()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold hover:bg-rose-100 hover:text-rose-600 transition">✕</button>
+            </div>
+            <div id="cheatsheet-content" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <h4 class="font-bold text-indigo-600 dark:text-indigo-400">1. Матрицалар және анықтауыштар</h4>
+                    <p>• \(2\times 2\): \(\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc\)</p>
+                    <p>• Кері матрица: \(A^{-1} = \frac{1}{\det A}\tilde{A}\), \(\det A \neq 0\)</p>
+                    <p>• \(A \cdot A^{-1} = E\) (бірлік матрица)</p>
+                    <p>• \(\det(A^T) = \det(A)\)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <h4 class="font-bold text-indigo-600 dark:text-indigo-400">2. Сызықтық теңдеулер жүйесі</h4>
+                    <p>• Кронекер–Капелли: \(\operatorname{rang}(A) = \operatorname{rang}(B)\)</p>
+                    <p>• Біртекті жүйе (\(AX=0\)) қашанда үйлесімді.</p>
+                    <p>• Крамер әдісі: \(x_i = \frac{\Delta_i}{\Delta}\), \(\Delta \neq 0\)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <h4 class="font-bold text-indigo-600 dark:text-indigo-400">3. Векторлық алгебра</h4>
+                    <p>• Ұзындығы: \(|\vec{a}| = \sqrt{a_x^2 + a_y^2 + a_z^2}\)</p>
+                    <p>• Скаляр көбейтінді: \(\vec{a}\cdot\vec{b} = a_xb_x + a_yb_y + a_zb_z\)</p>
+                    <p>• Ортогональ шарт: \(\vec{a}\cdot\vec{b} = 0\)</p>
+                    <p>• Коллинеар шарт: \(\vec{a}\times\vec{b} = \vec{0}\)</p>
+                    <p>• \(\cos\varphi = \frac{\vec{a}\cdot\vec{b}}{|\vec{a}|\cdot|\vec{b}|}\)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <h4 class="font-bold text-indigo-600 dark:text-indigo-400">4. Аналитикалық геометрия</h4>
+                    <p>• Нүктеден түзуге дейін: \(d = \frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}\)</p>
+                    <p>• Шеңбер: \((x-a)^2 + (y-b)^2 = R^2\)</p>
+                    <p>• Эллипс: \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\), \(e=\frac{c}{a} &lt; 1\)</p>
+                    <p>• Гипербола: \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\), \(e=\frac{c}{a} &gt; 1\)</p>
+                    <p>• Парабола: \(y^2 = 2px\), фокус \(\left(\frac{p}{2};\,0\right)\)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <h4 class="font-bold text-indigo-600 dark:text-indigo-400">5. Шектер және туындылар</h4>
+                    <p>• \(\lim_{x\to 0}\frac{\sin x}{x} = 1\)</p>
+                    <p>• \(\lim_{x\to\infty}\left(1+\frac{1}{x}\right)^x = e\)</p>
+                    <p>• \((x^n)' = nx^{n-1}\), \((uv)' = u'v + uv'\)</p>
+                    <p>• \((\sin x)' = \cos x\), \((\cos x)' = -\sin x\)</p>
+                    <p>• \((\operatorname{arctg} x)' = \frac{1}{1+x^2}\)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <h4 class="font-bold text-indigo-600 dark:text-indigo-400">6. Интегралдар</h4>
+                    <p>• \(\int x^\alpha\,dx = \frac{x^{\alpha+1}}{\alpha+1}+C\) (\(\alpha\neq -1\))</p>
+                    <p>• \(\int \frac{dx}{x} = \ln|x|+C\), \(\int e^x\,dx = e^x+C\)</p>
+                    <p>• \(\int u\,dv = uv - \int v\,du\)</p>
+                    <p>• Ньютон–Лейбниц: \(\int_a^b f(x)\,dx = F(b)-F(a)\)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRM MODAL -->
+    <div id="modal-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="glass rounded-3xl w-full max-w-sm p-6 space-y-4 text-center fade-in">
+            <h3 id="confirm-title" class="text-lg font-extrabold">Растау</h3>
+            <p id="confirm-text" class="text-sm text-slate-600 dark:text-slate-300"></p>
+            <div class="flex gap-3 justify-center pt-2">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold">Жоқ</button>
+                <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 transition">Иә</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. CATEGORIES
+           ========================================================================= */
+        const CATEGORIES = [
+            { id: 'matrices', title: 'Матрицалар және анықтауыштар', icon: '🧮', color: 'from-blue-500 to-indigo-600', desc: 'Өлшем, минор, анықтауыш, кері матрица, ранг' },
+            { id: 'systems', title: 'Сызықтық теңдеулер жүйесі', icon: '📐', color: 'from-violet-500 to-purple-600', desc: 'Кронекер–Капелли, Крамер, Гаусс, матрицалық әдіс' },
+            { id: 'vectors', title: 'Векторлық алгебра', icon: '➡️', color: 'from-emerald-500 to-teal-600', desc: 'Скаляр, векторлық және аралас көбейтінді' },
+            { id: 'geometry', title: 'Аналитикалық геометрия', icon: '📈', color: 'from-amber-500 to-orange-600', desc: 'Түзу, шеңбер, эллипс, гипербола, парабола' },
+            { id: 'calculus', title: 'Шектер және туындылар', icon: '∞', color: 'from-rose-500 to-pink-600', desc: 'Тамаша шектер, өсу/кему, жұп/тақ, туынды' },
+            { id: 'integrals', title: 'Интегралдар', icon: '∫', color: 'from-cyan-500 to-sky-600', desc: 'Анықталмаған, анықталған интеграл, Ньютон–Лейбниц' },
+            { id: 'all', title: 'Барлығы', icon: '📚', color: 'from-slate-700 to-slate-900', desc: 'Барлық бөлімдерді біріктіріп жаттығу' }
+        ];
+
+        /* =========================================================================
+           2. QUESTION BANK (Strictly double-escaped LaTeX with \\( ... \\))
+           ========================================================================= */
+        const QUESTIONS = [
+            // --- 1. МАТРИЦАЛАР ЖӘНЕ АНЫҚТАУЫШТАР ---
+            {
+                id: 'm1', cat: 'matrices',
+                q: '\\(3 \\times 4\\) өлшемді матрицада:',
+                options: ['үш жол және төрт баған', 'үш жол және үш баған', 'төрт жол және үш баған', 'төрт жол және төрт баған', 'үш жол немесе төрт баған'],
+                answer: 0,
+                exp: 'Матрица өлшемі \\(m \\times n\\): бірінші сан — жол саны, екінші сан — баған саны.'
+            },
+            {
+                id: 'm2', cat: 'matrices',
+                q: 'Матрицада \\(a_{ij}\\) элементінің индекстері нені көрсетеді?',
+                options: ['элемент орналасқан жол мен баған нөмірлерін', 'элемент орналасқан баған мен жол нөмірлерін', 'элемент орналасқан жол нөмірлерін', 'элемент орналасқан баған нөмірлерін', 'элементтің реттік нөмірін'],
+                answer: 0,
+                exp: '\\(i\\) — жол нөмірі, \\(j\\) — баған нөмірі.'
+            },
+            {
+                id: 'm3', cat: 'matrices',
+                q: 'Диагональдық матрица дегеніміз:',
+                options: [
+                    'диагональдық элементтерінен басқа элементтердің барлығы нөл болатын квадраттық матрица',
+                    'диагональдық элементтерінің барлығы нөлге тең болатын квадраттық матрица',
+                    'диагональдық элементтерінің барлығы бірге тең болатын квадраттық матрица',
+                    'диагональдық элементтері бірдей болатын квадраттық матрица',
+                    'дұрыс жауабы жоқ'
+                ],
+                answer: 0,
+                exp: 'Бас диагональдан тыс барлық элементтері \\(0\\)-ге тең квадрат матрица.'
+            },
+            {
+                id: 'm4', cat: 'matrices',
+                q: '\\(A = \\begin{pmatrix} 4 & 1 & 1 \\\\ 0 & 5 & 3 \\\\ 4 & 2 & -1 \\end{pmatrix}\\) матрицасында \\(M_{21}\\) минорын табыңдар:',
+                options: [
+                    '\\(\\begin{vmatrix} 1 & 1 \\\\ 2 & -1 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 4 & -1 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 1 & 1 \\\\ 5 & 3 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 0 & 5 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 0 & 3 \\end{vmatrix}\\)'
+                ],
+                answer: 0,
+                exp: '2-жол мен 1-бағанды сызып тастасақ, \\(\\begin{vmatrix} 1 & 1 \\\\ 2 & -1 \\end{vmatrix}\\) қалады.'
+            },
+            {
+                id: 'm5', cat: 'matrices',
+                q: '\\(A = \\begin{pmatrix} 4 & 1 & 1 \\\\ 0 & 5 & 3 \\\\ 4 & 2 & -1 \\end{pmatrix}\\) матрицасында \\(M_{22}\\) минорын табыңдар:',
+                options: [
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 4 & -1 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 4 & 2 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 1 & 1 \\\\ 5 & 3 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 0 & 3 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 0 & 5 \\end{vmatrix}\\)'
+                ],
+                answer: 0,
+                exp: '2-жол мен 2-бағанды сызып тастаймыз.'
+            },
+            {
+                id: 'm6', cat: 'matrices',
+                q: '\\(A = \\begin{pmatrix} 4 & 1 & 1 \\\\ 0 & 5 & 3 \\\\ 4 & 2 & -1 \\end{pmatrix}\\) матрицасында \\(M_{23}\\) минорын табыңдар:',
+                options: [
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 4 & 2 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 1 & 1 \\\\ 5 & 3 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 0 & 3 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 0 & 5 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 4 & -1 \\end{vmatrix}\\)'
+                ],
+                answer: 0,
+                exp: '2-жол мен 3-бағанды сызып тастаймыз.'
+            },
+            {
+                id: 'm7', cat: 'matrices',
+                q: '\\(A = \\begin{pmatrix} 4 & 1 & 1 \\\\ 0 & 5 & 3 \\\\ 4 & 2 & -1 \\end{pmatrix}\\) матрицасында \\(M_{12}\\) минорын табыңдар:',
+                options: [
+                    '\\(\\begin{vmatrix} 0 & 3 \\\\ 4 & -1 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 0 & 5 \\\\ 4 & 2 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 1 & 1 \\\\ 5 & 3 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 5 & 3 \\\\ 2 & -1 \\end{vmatrix}\\)',
+                    '\\(\\begin{vmatrix} 4 & 1 \\\\ 4 & -1 \\end{vmatrix}\\)'
+                ],
+                answer: 0,
+                exp: '1-жол мен 2-бағанды сызып тастаймыз.'
+            },
+            {
+                id: 'm8', cat: 'matrices',
+                q: 'Санға көбейтуге болады:',
+                options: ['Кез келген матрицаны', 'Тек тіктөртбұрышты матрицаны', 'Тек жол матрицаны', 'Тек баған матрицаны', 'Тек квадрат матрицаны'],
+                answer: 0,
+                exp: 'Матрицаны санға көбейткенде әрбір элемент сол санға көбейтіледі.'
+            },
+            {
+                id: 'm9', cat: 'matrices',
+                q: 'Матрицаларды көбейтуге болады:',
+                options: [
+                    'Сол жақ көбейткіштің бағандары оң жақ көбейткіштің жолдар санына тең болатын',
+                    'Кез келген өлшемді',
+                    'Тек квадрат матрицаларды',
+                    'Бірінші көбейткіштің жолдар саны екіншісінің баған санына тең болатын',
+                    'Тек диагональды матрицаларды'
+                ],
+                answer: 0,
+                exp: '\\(A_{m\\times k} \\cdot B_{k\\times n} = C_{m\\times n}\\).'
+            },
+            {
+                id: 'm10', cat: 'matrices',
+                q: 'Анықтауыш есептеледі:',
+                options: ['Тек квадрат матрицалар үшін', 'Кез келген матрицалар үшін', 'Тек бірлік матрицалар үшін', 'Тек диагональдық матрицалар үшін', 'Тек тіктөртбұрышты матрицалар үшін'],
+                answer: 0,
+                exp: 'Анықтауыш \\(\\det A\\) тек квадрат матрицаларда анықталады.'
+            },
+            {
+                id: 'm11', cat: 'matrices',
+                q: 'Нөлдік жолы бар квадрат матрицаның анықтауышы тең:',
+                options: ['\\(0\\)', '\\(-1\\)', '\\(1\\)', '\\(5\\)', '\\(7\\)'],
+                answer: 0,
+                exp: 'Бір жолы немесе бағаны түгел нөл болса, \\(\\det A = 0\\).'
+            },
+            {
+                id: 'm12', cat: 'matrices',
+                q: 'Транспонирленген квадрат матрицаның анықтауышы:',
+                options: [
+                    'Берілген матрицаның анықтауышына тең',
+                    '\\(0\\)-ге тең',
+                    '\\(1\\)-ге тең',
+                    '\\(-1\\)-ге тең',
+                    'Қарама-қарсы таңбамен алынған анықтауышына тең'
+                ],
+                answer: 0,
+                exp: '\\(\\det(A^T) = \\det(A)\\).'
+            },
+            {
+                id: 'm13', cat: 'matrices',
+                q: 'Кері матрица бар болады:',
+                options: ['Кез келген ерекше емес матрицаларда (\\(\\det A \\neq 0\\))', 'Кез келген матрицаларда', 'Кез келген квадрат матрицаларда', 'Кез келген біріктірілген матрицаларда', 'Кез келген ерекше матрицаларда'],
+                answer: 0,
+                exp: '\\(\\det A \\neq 0\\) болғанда ғана \\(A^{-1}\\) бар.'
+            },
+            {
+                id: 'm14', cat: 'matrices',
+                q: 'Берілген матрицаны оған кері матрицаға көбейткенде тең:',
+                options: ['Бірлік матрица (\\(E\\))', 'Нөлдік матрица', 'Вектор-жол', 'Вектор-баған', 'Диагоналды матрица'],
+                answer: 0,
+                exp: '\\(A \\cdot A^{-1} = A^{-1} \\cdot A = E\\).'
+            },
+            {
+                id: 'm15', cat: 'matrices',
+                q: 'Матрица рангі түсінігі енгізіледі:',
+                options: ['Кез келген матрицалар үшін', 'Тек тіктөртбұрышты матрицалар үшін', 'Нөлдік матрицалар үшін', 'Бірлік матрицалар үшін', 'Тек квадрат матрицалар үшін'],
+                answer: 0,
+                exp: 'Ранг кез келген \\(m \\times n\\) матрица үшін анықталады.'
+            },
+            {
+                id: 'm16', cat: 'matrices',
+                q: 'Диагональ матрицаның анықтауышының мәні неге тең?',
+                options: ['бас диагональ элементтерінің көбейтіндісіне', 'нөл емес элементтерінің көбейтіндісіне', 'бас диагональ элементтерінің қосындысына', 'алгебралық толықтауыштар қосындысына', 'нөлге'],
+                answer: 0,
+                exp: 'Бас диагональ элементтерінің көбейтіндісіне тең.'
+            },
+            {
+                id: 'm17', cat: 'matrices',
+                q: 'Анықтауыштың кез келген жолын \\(k\\) санына көбейткеннен:',
+                options: ['оның мәні \\(k\\) есе артады', 'оның мәні \\(k\\) есе кемиді', 'оның мәні \\(k\\) санына артады', 'оның мәні \\(k\\) санына азаяды', 'оның мәні өзгермейді'],
+                answer: 0,
+                exp: 'Ортақ көбейткішті анықтауыш алдына шығаруға болады.'
+            },
+            {
+                id: 'm18', cat: 'matrices',
+                q: 'Кері матрица мына формуламен табылады:',
+                options: [
+                    '\\(A^{-1} = \\frac{1}{\\det A} \\tilde{A}\\)',
+                    '\\(A^{-1} = \\det A \\cdot A^T\\)',
+                    '\\(A^{-1} = \\frac{A}{\\det A}\\)',
+                    '\\(A^{-1} = A^T\\)',
+                    '\\(A^{-1} = \\det A \\cdot E\\)'
+                ],
+                answer: 0,
+                exp: 'Мұндағы \\(\\tilde{A}\\) — біріктірілген (одақтас) матрица.'
+            },
+
+            // --- 2. СЫЗЫҚТЫҚ ТЕҢДЕУЛЕР ЖҮЙЕСІ ---
+            {
+                id: 's1', cat: 'systems',
+                q: 'Жүйенің қандай да бір шешімі табылса, ол:',
+                options: ['үйлесімді', 'үйлесімсіз', 'анықталған', 'анықталмаған', 'қарапайым'],
+                answer: 0,
+                exp: 'Ең кем дегенде бір шешімі бар жүйе үйлесімді.'
+            },
+            {
+                id: 's2', cat: 'systems',
+                q: 'Жүйенің шешімі болмаса, ол:',
+                options: ['үйлесімсіз', 'үйлесімді', 'анықталған', 'анықталмаған', 'қарапайым'],
+                answer: 0,
+                exp: 'Шешімдер жиыны бос болса — үйлесімсіз.'
+            },
+            {
+                id: 's3', cat: 'systems',
+                q: 'Жүйенің тек қана бір шешімі болса, ол:',
+                options: ['анықталған', 'үйлесімді', 'үйлесімсіз', 'анықталмаған', 'қарапайым'],
+                answer: 0,
+                exp: 'Жалғыз шешімі бар үйлесімді жүйе — анықталған.'
+            },
+            {
+                id: 's4', cat: 'systems',
+                q: 'Жүйенің бірнеше (шексіз көп) шешімі болса, ол:',
+                options: ['анықталмаған', 'анықталған', 'үйлесімді', 'үйлесімсіз', 'қарапайым'],
+                answer: 0,
+                exp: 'Бірнеше шешімі болса — анықталмаған жүйе.'
+            },
+            {
+                id: 's5', cat: 'systems',
+                q: 'Біртекті сызықтық алгебралық теңдеулер жүйесі қашанда:',
+                options: ['үйлесімді', 'анықталмаған', 'анықталған', 'үйлесімсіз', 'қарапайым'],
+                answer: 0,
+                exp: 'Оның әрқашан нөлдік шешімі бар.'
+            },
+            {
+                id: 's6', cat: 'systems',
+                q: 'Кронекер–Капелли теоремасы бойынша жүйенің шешімі болады, егер:',
+                options: [
+                    '\\(\\operatorname{rang}(A) = \\operatorname{rang}(B)\\)',
+                    '\\(\\operatorname{rang}(A) \\neq \\operatorname{rang}(B)\\)',
+                    '\\(\\operatorname{rang}(A) < \\operatorname{rang}(B)\\)',
+                    '\\(\\operatorname{rang}(A) > \\operatorname{rang}(B)\\)',
+                    '\\(\\det A = 0\\)'
+                ],
+                answer: 0,
+                exp: 'Негізгі матрица рангі кеңейтілген матрица рангіне тең болуы шарт.'
+            },
+            {
+                id: 's7', cat: 'systems',
+                q: 'Крамер әдісін қолдануға болады, егер:',
+                options: [
+                    'Жүйе матрицасы квадрат, әрі ерекше емес болса',
+                    'Жүйе матрицасы кез келген болғанда',
+                    'Тек \\(1\\)-ге тең элементтерден тұрса',
+                    'Тек \\(-1\\)-ге тең элементтерден тұрса',
+                    'Негізгі матрица ерекше болса'
+                ],
+                answer: 0,
+                exp: 'Крамер әдісінде \\(\\Delta = \\det A \\neq 0\\) болуы керек.'
+            },
+            {
+                id: 's8', cat: 'systems',
+                q: 'Гаусс әдісін қолдануға болады, егер:',
+                options: [
+                    'Жүйе матрицасы кез келген болғанда',
+                    'Тек квадрат, әрі ерекше емес болса',
+                    'Тек \\(1\\)-ге тең элементтерден тұрса',
+                    'Тек \\(-1\\)-ге тең элементтерден тұрса',
+                    'Тек біртекті жүйелерде'
+                ],
+                answer: 0,
+                exp: 'Гаусс әдісі кез келген жүйеге жарамды.'
+            },
+            {
+                id: 's9', cat: 'systems',
+                q: 'Матрицалық әдісті қолдануға болады, егер:',
+                options: [
+                    'Жүйе матрицасы квадрат, әрі ерекше емес болса',
+                    'Жүйе матрицасы кез келген болғанда',
+                    'Тек біртекті жүйе болса',
+                    'Тек тіктөртбұрышты матрица болса',
+                    'Негізгі матрицаның анықтауышы нөл болса'
+                ],
+                answer: 0,
+                exp: '\\(X = A^{-1}B\\) формуласы үшін \\(A^{-1}\\) бар болуы шарт.'
+            },
+            {
+                id: 's10', cat: 'systems',
+                q: 'Сызықтық теңдеулер жүйесі біртекті деп аталады, егер оның оң жақ бөлігі:',
+                options: ['Нөлдік векторға тең болса', 'Нөлдік вектордан өзгеше болса', 'Бірдей сандардан тұрса', 'Теріс сандардан құралса', '\\(1\\)-ге тең болса'],
+                answer: 0,
+                exp: 'Біртекті жүйе: \\(AX = 0\\).'
+            },
+
+            // --- 3. ВЕКТОРЛЫҚ АЛГЕБРА ---
+            {
+                id: 'v1', cat: 'vectors',
+                q: 'Екі вектор ортогональ болады сонда және тек қана сонда, егер:',
+                options: [
+                    'Олардың скаляр көбейтіндісі нөлге тең болса',
+                    'Олардың векторлық көбейтіндісі нөлге тең болса',
+                    'Олардың екі еселенген векторлық көбейтіндісі нөлге тең болса',
+                    'Олардың скаляр көбейтіндісі нөлден өзгеше болса',
+                    'Координаттары пропорционалды болса'
+                ],
+                answer: 0,
+                exp: '\\(\\vec{a} \\perp \\vec{b} \\iff \\vec{a} \\cdot \\vec{b} = 0\\).'
+            },
+            {
+                id: 'v2', cat: 'vectors',
+                q: 'Екі вектор коллинеарлы болады сонда және тек қана сонда, егер:',
+                options: [
+                    'Олардың векторлық көбейтіндісі нөлге тең болса',
+                    'Олардың скаляр көбейтіндісі нөлге тең болса',
+                    'Олар қиылысатын түзулердің бойында жатса',
+                    'Олардың скаляр көбейтіндісі нөлден өзгеше болса',
+                    'Координаттары пропорционалды болмаса'
+                ],
+                answer: 0,
+                exp: '\\(\\vec{a} \\parallel \\vec{b} \\iff \\vec{a} \\times \\vec{b} = \\vec{0}\\).'
+            },
+            {
+                id: 'v3', cat: 'vectors',
+                q: 'Екі вектордың векторлық көбейтіндісінің модулі тең:',
+                options: [
+                    'осы векторлар арқылы құрылған параллелограмның ауданына',
+                    'осы векторлар арқылы құрылған үшбұрыштың ауданына',
+                    'осы векторлар арқылы құрылған бұрыштың өлшеміне',
+                    'осы векторлар арқылы құрылған ромбының ауданына',
+                    'осы векторлар арқылы құрылған трапецияның ауданына'
+                ],
+                answer: 0,
+                exp: '\\(S = |\\vec{a} \\times \\vec{b}|\\).'
+            },
+            {
+                id: 'v4', cat: 'vectors',
+                q: 'Үш вектордың аралас көбейтіндісінің модулі тең болады:',
+                options: [
+                    'осы векторлар арқылы құрылған параллелепипедтің көлеміне',
+                    'осы векторлар арқылы құрылған үшбұрыштың ауданына',
+                    'осы векторлар арқылы құрылған параллелограмның көлеміне',
+                    'осы векторлар арқылы құрылған пирамиданың көлеміне',
+                    'осы векторлар арқылы құрылған тетраэдрдің көлеміне'
+                ],
+                answer: 0,
+                exp: '\\(V = |(\\vec{a}, \\vec{b}, \\vec{c})|\\).'
+            },
+            {
+                id: 'v5', cat: 'vectors',
+                q: '\\(\\vec{a}=(3;-2;6)\\) және \\(\\vec{b}=(-2;1;0)\\) берілген. \\(2\\vec{a}+3\\vec{b}\\) векторының координаттарын тап:',
+                options: ['\\((0; -1; 12)\\)', '\\((12; -1; 15)\\)', '\\((0; -1; 15)\\)', '\\((0; 7; 12)\\)', '\\((0; 7; 15)\\)'],
+                answer: 0,
+                exp: '\\(2(3;-2;6) + 3(-2;1;0) = (0;-1;12)\\).'
+            },
+            {
+                id: 'v6', cat: 'vectors',
+                q: '\\(\\vec{a}=(4;3;3)\\) және \\(\\vec{b}=(3;2;4)\\) векторларының скаляр көбейтіндісін тап:',
+                options: ['\\(30\\)', '\\(28\\)', '\\((7;5;7)\\)', '\\(19\\)', '\\((12;6;12)\\)'],
+                answer: 0,
+                exp: '\\(4\\cdot 3 + 3\\cdot 2 + 3\\cdot 4 = 30\\).'
+            },
+            {
+                id: 'v7', cat: 'vectors',
+                q: '\\(\\vec{a}(1; 2; 3)\\) векторының ұзындығын табыңыз:',
+                options: ['\\(\\sqrt{14}\\)', '\\(6\\)', '\\(\\sqrt{6}\\)', '\\(\\sqrt{15}\\)', '\\(\\sqrt{45}\\)'],
+                answer: 0,
+                exp: '\\(|\\vec{a}| = \\sqrt{1^2+2^2+3^2} = \\sqrt{14}\\).'
+            },
+            {
+                id: 'v8', cat: 'vectors',
+                q: 'Бір түзуде немесе параллель түзулердің бойында жатқан векторлар қалай аталады?',
+                options: ['Коллинеарлы', 'Нөлдік', 'Сызықты тәуелсіз', 'Қарама-қарсы', 'Бірлік'],
+                answer: 0,
+                exp: 'Бір бағыттаушы түзудегі векторлар коллинеар.'
+            },
+            {
+                id: 'v9', cat: 'vectors',
+                q: 'Бір жазықтықта жатқан векторлар қалай аталады?',
+                options: ['Компланарлы', 'Компланарлы емес', 'Бір түзуге параллель', 'Қиылыспайтын', 'Параллель түзулерде жататын'],
+                answer: 0,
+                exp: 'Бір жазықтыққа параллель векторлар — компланарлы.'
+            },
+            {
+                id: 'v10', cat: 'vectors',
+                q: '\\(\\vec{a}\\) және \\(\\vec{b}\\) векторларының арасындағы бұрыштың косинусы:',
+                options: [
+                    '\\(\\cos\\varphi = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}|\\cdot|\\vec{b}|}\\)',
+                    '\\(\\cos\\varphi = |\\vec{a}|\\cdot|\\vec{b}|\\)',
+                    '\\(\\cos\\varphi = \\frac{\\vec{a}\\times\\vec{b}}{|\\vec{a}|\\cdot|\\vec{b}|}\\)',
+                    '\\(\\cos\\varphi = \\frac{|\\vec{a}|\\cdot|\\vec{b}|}{\\vec{a}\\cdot\\vec{b}}\\)',
+                    '\\(\\cos\\varphi = \\vec{a}\\cdot\\vec{b}\\)'
+                ],
+                answer: 0,
+                exp: 'Скаляр көбейтінді анықтамасынан тікелей шығады.'
+            },
+
+            // --- 4. АНАЛИТИКАЛЫҚ ГЕОМЕТРИЯ ---
+            {
+                id: 'g1', cat: 'geometry',
+                q: '\\(5x - y + 4 = 0\\) теңдеуімен берілген түзудің бұрыштық коэффициенті:',
+                options: ['\\(5\\)', '\\(4\\)', '\\(-1\\)', '\\(-5\\)', 'Дұрыс жауабы жоқ'],
+                answer: 0,
+                exp: '\\(y = 5x + 4 \\Rightarrow k = 5\\).'
+            },
+            {
+                id: 'g2', cat: 'geometry',
+                q: '\\(A(-1; 3)\\) және \\(B(2; 5)\\) нүктелері арқылы өтетін түзудің жалпы теңдеуі:',
+                options: ['\\(2x - 3y + 11 = 0\\)', '\\(2x - 3y - 11 = 0\\)', '\\(2x + 3y + 11 = 0\\)', '\\(2x - 3y + 10 = 0\\)', '\\(2x + 3y + 12 = 0\\)'],
+                answer: 0,
+                exp: '\\(\\frac{x+1}{3} = \\frac{y-3}{2} \\Rightarrow 2x - 3y + 11 = 0\\).'
+            },
+            {
+                id: 'g3', cat: 'geometry',
+                q: '\\(A(-2; 4)\\) және \\(B(-2; 1)\\) нүктелері арқылы өтетін түзудің теңдеуі:',
+                options: ['\\(x = -2\\)', '\\(y = -2\\)', '\\(x = 4\\)', '\\(y = 4\\)', '\\(y = -1\\)'],
+                answer: 0,
+                exp: 'Екі нүктенің де абсциссасы \\(-2\\)-ге тең.'
+            },
+            {
+                id: 'g4', cat: 'geometry',
+                q: '\\(A(-2; 3)\\) нүктесінен \\(4x - 3y + 12 = 0\\) түзуіне дейінгі қашықтықты тап:',
+                options: ['\\(1\\)', '\\(2\\)', '\\(3\\)', '\\(5\\)', '\\(4\\)'],
+                answer: 0,
+                exp: '\\(d = \\frac{|-8-9+12|}{\\sqrt{16+9}} = \\frac{5}{5} = 1\\).'
+            },
+            {
+                id: 'g5', cat: 'geometry',
+                q: '\\(A(2; -5)\\) нүктесінен \\(8x - 6y - 6 = 0\\) түзуіне дейінгі қашықтықты тап:',
+                options: ['\\(4\\)', '\\(1\\)', '\\(2\\)', '\\(3\\)', '\\(5\\)'],
+                answer: 0,
+                exp: '\\(d = \\frac{|16+30-6|}{\\sqrt{64+36}} = \\frac{40}{10} = 4\\).'
+            },
+            {
+                id: 'g6', cat: 'geometry',
+                q: '\\(A(4; 3)\\) нүктесінен \\(3x + 4y - 10 = 0\\) түзуіне дейінгі қашықтықты тап:',
+                options: ['\\(2{,}8\\)', '\\(3\\)', '\\(2{,}5\\)', '\\(2{,}4\\)', '\\(2{,}7\\)'],
+                answer: 0,
+                exp: '\\(d = \\frac{|12+12-10|}{5} = \\frac{14}{5} = 2{,}8\\).'
+            },
+            {
+                id: 'g7', cat: 'geometry',
+                q: '\\(AB\\) кесіндісінің ұштары: \\(A(-3; 7)\\), \\(B(5; 11)\\). Кесіндінің ортасын тап:',
+                options: ['\\((1; 9)\\)', '\\((9; 1)\\)', '\\((-1; 9)\\)', '\\((-9; 1)\\)', '\\((-9; -1)\\)'],
+                answer: 0,
+                exp: '\\(x = \\frac{-3+5}{2}=1\\), \\(y = \\frac{7+11}{2}=9\\).'
+            },
+            {
+                id: 'g8', cat: 'geometry',
+                q: 'Центрі \\((0; 0)\\) және радиусы \\(4\\) болатын шеңбердің теңдеуін жаз:',
+                options: ['\\(x^2 + y^2 = 16\\)', '\\(x^2 + y^2 = 4\\)', '\\(x^2 - y^2 = 16\\)', '\\(x^2 + y^2 = 8\\)', '\\((x-4)^2+y^2=16\\)'],
+                answer: 0,
+                exp: '\\(x^2 + y^2 = R^2 = 4^2 = 16\\).'
+            },
+            {
+                id: 'g9', cat: 'geometry',
+                q: 'Үлкен өсі \\(10\\) және кіші өсі \\(8\\) болатын эллипстің канондық теңдеуі:',
+                options: [
+                    '\\(\\frac{x^2}{25} + \\frac{y^2}{16} = 1\\)',
+                    '\\(\\frac{x^2}{100} + \\frac{y^2}{64} = 1\\)',
+                    '\\(\\frac{x^2}{25} - \\frac{y^2}{16} = 1\\)',
+                    '\\(\\frac{x^2}{16} + \\frac{y^2}{25} = 1\\)',
+                    '\\(\\frac{x^2}{5} + \\frac{y^2}{4} = 1\\)'
+                ],
+                answer: 0,
+                exp: '\\(2a=10 \\Rightarrow a=5\\), \\(2b=8 \\Rightarrow b=4\\).'
+            },
+            {
+                id: 'g10', cat: 'geometry',
+                q: 'Нақты өсі \\(8\\) және жалған өсі \\(6\\) болатын гиперболаның канондық теңдеуі:',
+                options: [
+                    '\\(\\frac{x^2}{16} - \\frac{y^2}{9} = 1\\)',
+                    '\\(\\frac{x^2}{64} - \\frac{y^2}{36} = 1\\)',
+                    '\\(\\frac{x^2}{16} + \\frac{y^2}{9} = 1\\)',
+                    '\\(\\frac{x^2}{9} - \\frac{y^2}{16} = 1\\)',
+                    '\\(\\frac{x^2}{4} - \\frac{y^2}{3} = 1\\)'
+                ],
+                answer: 0,
+                exp: '\\(2a=8 \\Rightarrow a=4\\), \\(2b=6 \\Rightarrow b=3\\).'
+            },
+
+            // --- 5. ШЕКТЕР ЖӘНЕ ТУЫНДЫЛАР ---
+            {
+                id: 'c1', cat: 'calculus',
+                q: 'Бірінші тамаша шекті көрсетіңіз:',
+                options: [
+                    '\\(\\lim_{x\\to 0} \\frac{\\sin x}{x} = 1\\)',
+                    '\\(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{x}\\right)^x = e\\)',
+                    '\\(\\lim_{x\\to 0} \\frac{\\cos x}{x} = 1\\)',
+                    '\\(\\lim_{x\\to\\infty} \\frac{\\sin x}{x} = 1\\)',
+                    '\\(\\lim_{x\\to 0} (1+x)^x = e\\)'
+                ],
+                answer: 0,
+                exp: 'Бірінші тамаша шек: \\(\\lim_{x\\to 0} \\frac{\\sin x}{x} = 1\\).'
+            },
+            {
+                id: 'c2', cat: 'calculus',
+                q: 'Екінші тамаша шекті есепте: \\(\\lim_{x\\to\\infty} \\left(1+\\frac{1}{x}\\right)^x\\)',
+                options: ['\\(e\\)', '\\(1\\)', '\\(-1\\)', '\\(+\\infty\\)', '\\(-\\infty\\)'],
+                answer: 0,
+                exp: 'Эйлер саны \\(e \\approx 2{,}71828\\).'
+            },
+            {
+                id: 'c3', cat: 'calculus',
+                q: '\\(y = -x^2 + 2x\\) функциясының өсу аралығы:',
+                options: ['\\((-\\infty; 1)\\)', '\\((1; \\infty)\\)', '\\((-\\infty; -1)\\)', '\\((-1; \\infty)\\)', '\\((-1; 1)\\)'],
+                answer: 0,
+                exp: '\\(y\' = -2x+2 > 0 \\Rightarrow x < 1\\).'
+            },
+            {
+                id: 'c4', cat: 'calculus',
+                q: '\\(y = x^3 - 3x\\) функциясының өсу аралығы:',
+                options: ['\\((-\\infty; -1) \\cup (1; \\infty)\\)', '\\((-1; 1)\\)', '\\((1; \\infty)\\)', '\\((-\\infty; -1)\\)', '\\((-1; \\infty)\\)'],
+                answer: 0,
+                exp: '\\(y\' = 3x^2 - 3 > 0 \\Rightarrow |x| > 1\\).'
+            },
+            {
+                id: 'c5', cat: 'calculus',
+                q: '\\(y = x^3 - 3x\\) функциясының кему аралығы:',
+                options: ['\\((-1; 1)\\)', '\\((-\\infty; -1) \\cup (1; \\infty)\\)', '\\((1; \\infty)\\)', '\\((-\\infty; -1)\\)', '\\((-1; \\infty)\\)'],
+                answer: 0,
+                exp: '\\(y\' = 3x^2 - 3 < 0 \\Rightarrow x \\in (-1; 1)\\).'
+            },
+            {
+                id: 'c6', cat: 'calculus',
+                q: 'Егер \\(f\'(x_0) = 0\\) және \\(f\'\'(x_0) > 0\\) болса, онда \\(x_0\\) қандай нүкте?',
+                options: ['минимум нүктесі', 'максимум нүктесі', 'экстремумы жоқ', 'анықталмаған нүкте', 'иілу нүктесі'],
+                answer: 0,
+                exp: 'Екінші туынды оң болса — минимум нүктесі.'
+            },
+            {
+                id: 'c7', cat: 'calculus',
+                q: 'Егер \\(f\'(x_0) = 0\\) және \\(f\'\'(x_0) < 0\\) болса, онда \\(x_0\\) қандай нүкте?',
+                options: ['максимум нүктесі', 'минимум нүктесі', 'үзіліс нүктесі', 'экстремумы жоқ', 'дұрыс жауабы жоқ'],
+                answer: 0,
+                exp: 'Екінші туынды теріс болса — максимум нүктесі.'
+            },
+            {
+                id: 'c8', cat: 'calculus',
+                q: 'Жұп функцияның графигі:',
+                options: ['ординат осіне қатысты симметриялы', 'абсцисса осіне қатысты симметриялы', 'координаттар басына қатысты симметриялы', '\\(y=x\\) түзуіне қатысты симметриялы', 'дұрыс жауабы жоқ'],
+                answer: 0,
+                exp: '\\(f(-x) = f(x)\\) — \\(Oy\\) осіне симметриялы.'
+            },
+            {
+                id: 'c9', cat: 'calculus',
+                q: 'Тақ функцияның графигі:',
+                options: ['координаттар басына қатысты симметриялы', 'ординат осіне қатысты симметриялы', 'абсцисса осіне қатысты симметриялы', '\\(y=x\\) түзуіне қатысты симметриялы', 'дұрыс жауабы жоқ'],
+                answer: 0,
+                exp: '\\(f(-x) = -f(x)\\) — координат басына симметриялы.'
+            },
+            {
+                id: 'c10', cat: 'calculus',
+                q: 'Функцияның туындысын тап: \\(y = \\sin 2x\\)',
+                options: ['\\(2\\cos 2x\\)', '\\(2\\cos x\\)', '\\(0{,}5\\cos 2x\\)', '\\(-2\\cos 2x\\)', '\\(-2\\cos x\\)'],
+                answer: 0,
+                exp: '\\((\\sin 2x)\' = 2\\cos 2x\\).'
+            },
+            {
+                id: 'c11', cat: 'calculus',
+                q: 'Функцияның туындысын тап: \\(y = \\cos 3x\\)',
+                options: ['\\(-3\\sin 3x\\)', '\\(3\\sin 3x\\)', '\\(-3\\sin x\\)', '\\(3\\sin x\\)', '\\(-\\sin 3x\\)'],
+                answer: 0,
+                exp: '\\((\\cos 3x)\' = -3\\sin 3x\\).'
+            },
+            {
+                id: 'c12', cat: 'calculus',
+                q: 'Функцияның туындысын тап: \\(y = \\operatorname{arctg} x\\)',
+                options: ['\\(\\frac{1}{1+x^2}\\)', '\\(\\frac{1}{\\sqrt{1-x^2}}\\)', '\\(1+x^2\\)', '\\(-\\frac{1}{1+x^2}\\)', '\\(\\frac{1}{1-x^2}\\)'],
+                answer: 0,
+                exp: 'Кестелік туынды: \\(\\frac{1}{1+x^2}\\).'
+            },
+            {
+                id: 'c13', cat: 'calculus',
+                q: 'Көбейтіндінің туындысы \\((uv)\'\\) неге тең?',
+                options: ['\\(u\'v + uv\'\\)', '\\(u\'v - v\'u\\)', '\\(u\'v\'\\)', '\\(u\' + v\'\\)', '\\(u\'v\' + uv\\)'],
+                answer: 0,
+                exp: 'Лейбниц ережесі: \\((uv)\' = u\'v + uv\'\\).'
+            },
+            {
+                id: 'c14', cat: 'calculus',
+                q: '\\(y = -x^3\\) болса, \\(y\'\'(1)\\) мәнін тап:',
+                options: ['\\(-6\\)', '\\(6\\)', '\\(0\\)', '\\(-12\\)', '\\(12\\)'],
+                answer: 0,
+                exp: '\\(y\' = -3x^2\\), \\(y\'\' = -6x \\Rightarrow y\'\'(1) = -6\\).'
+            },
+
+            // --- 6. ИНТЕГРАЛДАР ---
+            {
+                id: 'i1', cat: 'integrals',
+                q: '\\(\\int x^\\alpha\\,dx\\) интегралы неге тең (\\(\\alpha \\neq -1\\))?',
+                options: ['\\(\\frac{x^{\\alpha+1}}{\\alpha+1} + C\\)', '\\(\\alpha x^{\\alpha-1} + C\\)', '\\(\\frac{x^{\\alpha-1}}{\\alpha-1} + C\\)', '\\(\\alpha x^{\\alpha+1} + C\\)', '\\(\\frac{x^{\\alpha-1}}{\\alpha+1} + C\\)'],
+                answer: 0,
+                exp: 'Дәрежелік функцияның кестелік интегралы.'
+            },
+            {
+                id: 'i2', cat: 'integrals',
+                q: '\\(\\int \\frac{dx}{x}\\) интегралы неге тең?',
+                options: ['\\(\\ln|x| + C\\)', '\\(x + C\\)', '\\(\\frac{1}{x} + C\\)', '\\(\\lg x + C\\)', '\\(-x^{-2} + C\\)'],
+                answer: 0,
+                exp: 'Кестелік интеграл: \\(\\ln|x| + C\\).'
+            },
+            {
+                id: 'i3', cat: 'integrals',
+                q: '\\(\\int \\sin u\\,du\\) интегралы неге тең?',
+                options: ['\\(-\\cos u + C\\)', '\\(\\operatorname{tg} u + C\\)', '\\(\\cos u + C\\)', '\\(-\\sin u + C\\)', '\\(\\sec u + C\\)'],
+                answer: 0,
+                exp: '\\((-\\cos u)\' = \\sin u\\).'
+            },
+            {
+                id: 'i4', cat: 'integrals',
+                q: '\\(\\int \\cos u\\,du\\) интегралы неге тең?',
+                options: ['\\(\\sin u + C\\)', '\\(-\\cos u + C\\)', '\\(\\operatorname{tg} u + C\\)', '\\(\\cos u + C\\)', '\\(\\sec u + C\\)'],
+                answer: 0,
+                exp: '\\((\\sin u)\' = \\cos u\\).'
+            },
+            {
+                id: 'i5', cat: 'integrals',
+                q: '\\(\\int \\frac{du}{1+u^2}\\) интегралы неге тең?',
+                options: ['\\(\\operatorname{arctg} u + C\\)', '\\(\\operatorname{arcctg} u + C\\)', '\\(\\arcsin u + C\\)', '\\(\\arccos u + C\\)', '\\(\\sec u + C\\)'],
+                answer: 0,
+                exp: 'Кестелік интеграл: \\(\\operatorname{arctg} u + C\\).'
+            },
+            {
+                id: 'i6', cat: 'integrals',
+                q: '\\(\\int \\frac{du}{\\sqrt{1-u^2}}\\) интегралы неге тең?',
+                options: ['\\(\\arcsin u + C\\)', '\\(\\arccos u + C\\)', '\\(\\operatorname{arctg} u + C\\)', '\\(\\operatorname{arcctg} u + C\\)', '\\(\\sec u + C\\)'],
+                answer: 0,
+                exp: 'Кестелік интеграл: \\(\\arcsin u + C\\).'
+            },
+            {
+                id: 'i7', cat: 'integrals',
+                q: '\\(\\int e^x\\,dx\\) интегралы неге тең?',
+                options: ['\\(e^x + C\\)', '\\(e^x \\ln x + C\\)', '\\(\\frac{e^x}{\\ln x} + C\\)', '\\(\\ln e^x + C\\)', '\\(e \\ln x + C\\)'],
+                answer: 0,
+                exp: '\\((e^x)\' = e^x\\).'
+            },
+            {
+                id: 'i8', cat: 'integrals',
+                q: 'Бөліктеп интегралдау формуласы \\(\\int u\\,dv\\) неге тең?',
+                options: ['\\(uv - \\int v\\,du\\)', '\\(\\int v\\,du + C\\)', '\\(uv + \\int v\\,du\\)', '\\(\\int u\\,dv + C\\)', '\\(uv - \\int u\\,dv\\)'],
+                answer: 0,
+                exp: 'Бөліктеп интегралдаудың негізгі формуласы.'
+            },
+            {
+                id: 'i9', cat: 'integrals',
+                q: 'Есепте: \\(\\int_0^3 (x + 2)\\,dx\\)',
+                options: ['\\(10{,}5\\)', '\\(21\\)', '\\(0{,}5\\)', '\\(20\\)', '\\(0{,}1\\)'],
+                answer: 0,
+                exp: '\\(\\left[\\frac{x^2}{2}+2x\\right]_0^3 = 4{,}5 + 6 = 10{,}5\\).'
+            },
+            {
+                id: 'i10', cat: 'integrals',
+                q: 'Интегралды тап: \\(\\int (2x + 1)^5\\,dx\\)',
+                options: ['\\(\\frac{1}{12}(2x+1)^6 + C\\)', '\\(\\frac{1}{5}(2x+1)^5 + C\\)', '\\(\\frac{1}{6}(2x+1)^6 + C\\)', '\\((2x+1)^6 + C\\)', '\\(\\frac{1}{2}(2x+1)^6 + C\\)'],
+                answer: 0,
+                exp: '\\(\\frac{1}{2} \\cdot \\frac{(2x+1)^6}{6} + C = \\frac{1}{12}(2x+1)^6 + C\\).'
+            },
+            {
+                id: 'i11', cat: 'integrals',
+                q: 'Ньютон–Лейбниц формуласын көрсет:',
+                options: [
+                    '\\(\\int_a^b f(x)\\,dx = F(b) - F(a)\\)',
+                    '\\(\\int_a^b f(x)\\,dx = F(a) - F(b)\\)',
+                    '\\(\\int_a^b f(x)\\,dx = F(b) + F(a)\\)',
+                    '\\(\\int_a^b f(x)\\,dx = f(b) - f(a)\\)',
+                    '\\(\\int_a^b f(x)\\,dx = F\'(b) - F\'(a)\\)'
+                ],
+                answer: 0,
+                exp: 'Анықталған интегралдың негізгі формуласы.'
+            },
+            {
+                id: 'i12', cat: 'integrals',
+                q: '\\(\\int_a^a f(x)\\,dx\\) неге тең?',
+                options: ['\\(0\\)', '\\(F(a)\\)', '\\(2F(a)\\)', '\\(-F(a)\\)', '\\(1\\)'],
+                answer: 0,
+                exp: '\\(F(a) - F(a) = 0\\).'
+            },
+            {
+                id: 'i13', cat: 'integrals',
+                q: 'Анықталған интегралдың геометриялық мағынасы:',
+                options: ['қисық сызықты трапецияның ауданы', 'дөңгелектің ауданы', 'шаршының ауданы', 'тіктөртбұрыштың ауданы', 'пластинаның ауданы'],
+                answer: 0,
+                exp: '\\(S = \\int_a^b f(x)\\,dx\\).'
+            },
+            {
+                id: 'i14', cat: 'integrals',
+                q: '\\(x = 2\\), \\(y = 0\\), \\(y = x^3\\) қисықтарымен шектелген фигураның ауданын тап:',
+                options: ['\\(4\\)', '\\(2\\)', '\\(\\frac{1}{2}\\)', '\\(\\frac{1}{4}\\)', '\\(0\\)'],
+                answer: 0,
+                exp: '\\(\\int_0^2 x^3\\,dx = \\left[\\frac{x^4}{4}\\right]_0^2 = 4\\).'
+            }
+        ];
+
+        /* =========================================================================
+           3. STATE & STORAGE
+           ========================================================================= */
+        const STORAGE_KEY = 'math_exam_2026_mj_v2';
+        let userStats = loadStats();
+        let currentMode = 'practice';
+        let quizState = {
+            categoryId: null,
+            categoryTitle: '',
+            questions: [],
+            index: 0,
+            answers: {},
+            bookmarks: new Set(),
+            timerSec: 0,
+            elapsedSec: 0,
+            timerInterval: null
+        };
+
+        function loadStats() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return { completed: 0, correct: 0, xp: 0, streak: 0, wrongIds: [] };
+        }
+        function saveStats() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userStats)); } catch (e) {}
+        }
+
+        /* =========================================================================
+           4. SAFE MATHJAX TYPESET HELPER
+           ========================================================================= */
+        function typesetMath(el) {
+            if (!el) return;
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                if (typeof window.MathJax.typesetClear === 'function') {
+                    window.MathJax.typesetClear([el]);
+                }
+                window.MathJax.typesetPromise([el]).catch(() => {});
+            } else {
+                setTimeout(() => {
+                    if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                        window.MathJax.typesetPromise([el]).catch(() => {});
+                    }
+                }, 300);
+            }
+        }
+
+        /* =========================================================================
+           5. THEME & MODALS
+           ========================================================================= */
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('math_theme', isDark ? 'dark' : 'light');
+        }
+        (function initTheme() {
+            if (localStorage.getItem('math_theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').textContent = '☀️';
+            }
+        })();
+
+        function openCheatSheet() {
+            document.getElementById('modal-cheatsheet').classList.remove('hidden');
+            typesetMath(document.getElementById('cheatsheet-content'));
+        }
+        function closeCheatSheet() {
+            document.getElementById('modal-cheatsheet').classList.add('hidden');
+        }
+
+        let pendingConfirmAction = null;
+        function showConfirmModal(title, text, onYes) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-text').textContent = text;
+            pendingConfirmAction = onYes;
+            document.getElementById('confirm-yes-btn').onclick = () => {
+                closeConfirmModal();
+                if (pendingConfirmAction) pendingConfirmAction();
+            };
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+        function closeConfirmModal() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        /* =========================================================================
+           6. NAVIGATION & DASHBOARD
+           ========================================================================= */
+        function switchView(viewId) {
+            ['view-home', 'view-quiz', 'view-results'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            stopTimer();
+            updateDashboard();
+            switchView('view-home');
+        }
+
+        function updateDashboard() {
+            document.getElementById('stat-total').textContent = QUESTIONS.length;
+            document.getElementById('stat-completed').textContent = userStats.completed;
+            const acc = userStats.completed > 0 ? Math.round((userStats.correct / userStats.completed) * 100) : 0;
+            document.getElementById('stat-accuracy').textContent = acc + '%';
+            document.getElementById('stat-streak').textContent = userStats.streak + ' 🔥';
+            document.getElementById('header-xp').textContent = userStats.xp + ' XP';
+            document.getElementById('wrong-count-label').textContent =
+                `Қате кеткен сұрақтарды қайталау (${userStats.wrongIds.length})`;
+
+            const grid = document.getElementById('category-grid');
+            grid.innerHTML = '';
+            CATEGORIES.forEach(cat => {
+                const count = cat.id === 'all' ? QUESTIONS.length : QUESTIONS.filter(q => q.cat === cat.id).length;
+                const card = document.createElement('button');
+                card.onclick = () => startCategoryQuiz(cat.id, cat.title, 'practice');
+                card.className = 'glass rounded-3xl p-5 text-left hover:-translate-y-1 hover:shadow-xl transition-all duration-200 flex flex-col justify-between gap-4 group';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${cat.color} text-white flex items-center justify-center text-2xl font-bold shadow-md group-hover:scale-105 transition">${cat.icon}</div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${count} сұрақ</span>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-base leading-snug">${cat.title}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${cat.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function resetProgressConfirm() {
+            showConfirmModal(
+                'Статистиканы тазалау',
+                'Барлық XP, серия және қателер тізімі өшіріледі. Жалғастыру керек пе?',
+                () => {
+                    userStats = { completed: 0, correct: 0, xp: 0, streak: 0, wrongIds: [] };
+                    saveStats();
+                    updateDashboard();
+                }
+            );
+        }
+
+        /* =========================================================================
+           7. QUIZ ENGINE
+           ========================================================================= */
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function prepareQuestions(list) {
+            return shuffle(list).map(q => {
+                const mapped = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+                const shuffledOpts = shuffle(mapped);
+                const correctIndex = shuffledOpts.findIndex(o => o.isCorrect);
+                return { ...q, shuffledOpts, correctIndex };
+            });
+        }
+
+        function startCategoryQuiz(catId, title, mode = 'practice') {
+            currentMode = mode;
+            const list = catId === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.cat === catId);
+            launchQuiz(catId, title, prepareQuestions(list), 0);
+        }
+
+        function startExamMode() {
+            currentMode = 'exam';
+            const subset = prepareQuestions(QUESTIONS).slice(0, 25);
+            launchQuiz('exam', 'Емтихан режимі (25 сұрақ)', subset, 40 * 60);
+        }
+
+        function startWrongReview() {
+            if (userStats.wrongIds.length === 0) {
+                showConfirmModal('Тамаша!', 'Қазіргі уақытта қате кеткен сұрақтар жоқ.', () => {});
+                return;
+            }
+            currentMode = 'practice';
+            const list = QUESTIONS.filter(q => userStats.wrongIds.includes(q.id));
+            launchQuiz('wrong', 'Қателермен жұмыс', prepareQuestions(list), 0);
+        }
+
+        function retryCurrentQuiz() {
+            if (quizState.categoryId === 'exam') startExamMode();
+            else if (quizState.categoryId === 'wrong') startWrongReview();
+            else startCategoryQuiz(quizState.categoryId, quizState.categoryTitle, currentMode);
+        }
+
+        function launchQuiz(catId, title, prepared, countdownSec) {
+            stopTimer();
+            quizState = {
+                categoryId: catId,
+                categoryTitle: title,
+                questions: prepared,
+                index: 0,
+                answers: {},
+                bookmarks: new Set(),
+                timerSec: countdownSec,
+                elapsedSec: 0,
+                timerInterval: null
+            };
+            document.getElementById('quiz-category-title').textContent = title;
+            document.getElementById('quiz-q-total').textContent = prepared.length;
+            switchView('view-quiz');
+            startTimer();
+            renderQuestion();
+            renderNavigator();
+        }
+
+        function startTimer() {
+            const label = document.getElementById('quiz-timer');
+            const update = () => {
+                if (quizState.timerSec > 0) {
+                    const rem = Math.max(0, quizState.timerSec - quizState.elapsedSec);
+                    label.textContent = formatTime(rem);
+                    if (rem === 0) finishQuiz();
+                } else {
+                    label.textContent = formatTime(quizState.elapsedSec);
+                }
+            };
+            update();
+            quizState.timerInterval = setInterval(() => {
+                quizState.elapsedSec++;
+                update();
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (quizState.timerInterval) {
+                clearInterval(quizState.timerInterval);
+                quizState.timerInterval = null;
+            }
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function renderQuestion() {
+            const q = quizState.questions[quizState.index];
+            const total = quizState.questions.length;
+            document.getElementById('quiz-q-index').textContent = quizState.index + 1;
+            document.getElementById('quiz-progress-bar').style.width = `${((quizState.index + 1) / total) * 100}%`;
+
+            const qTextEl = document.getElementById('quiz-question-text');
+            qTextEl.innerHTML = q.q;
+
+            const optsContainer = document.getElementById('quiz-options');
+            optsContainer.innerHTML = '';
+            const selected = quizState.answers[quizState.index];
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            q.shuffledOpts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                let stateClasses = 'glass border-2 border-transparent hover:border-indigo-400';
+
+                if (selected !== undefined) {
+                    if (currentMode === 'practice') {
+                        if (i === q.correctIndex) {
+                            stateClasses = 'bg-emerald-50 dark:bg-emerald-500/20 border-2 border-emerald-500 text-emerald-900 dark:text-emerald-100';
+                        } else if (i === selected) {
+                            stateClasses = 'bg-rose-50 dark:bg-rose-500/20 border-2 border-rose-500 text-rose-900 dark:text-rose-100';
+                        } else {
+                            stateClasses = 'glass border-2 border-transparent opacity-60';
+                        }
+                    } else if (i === selected) {
+                        stateClasses = 'bg-indigo-50 dark:bg-indigo-500/25 border-2 border-indigo-500 text-indigo-900 dark:text-indigo-100';
+                    }
+                }
+
+                btn.className = `w-full p-4 rounded-2xl text-left flex items-center gap-3.5 transition-all duration-150 ${stateClasses}`;
+                btn.onclick = () => selectOption(i);
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-slate-200/80 dark:bg-slate-700/80 flex items-center justify-center font-bold text-xs shrink-0">${letters[i]}</span>
+                    <span class="text-sm sm:text-base font-medium leading-snug">${opt.text}</span>
+                `;
+                optsContainer.appendChild(btn);
+            });
+
+            const expBox = document.getElementById('quiz-explanation');
+            const expText = document.getElementById('quiz-explanation-text');
+            if (currentMode === 'practice' && selected !== undefined && q.exp) {
+                expBox.classList.remove('hidden');
+                expText.innerHTML = q.exp;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            const bmBtn = document.getElementById('bookmark-btn');
+            if (quizState.bookmarks.has(quizState.index)) {
+                bmBtn.innerHTML = '★ Белгіленді';
+                bmBtn.className = 'px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-bold transition';
+            } else {
+                bmBtn.innerHTML = '☆ Белгілеу';
+                bmBtn.className = 'px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-500/20 transition';
+            }
+
+            document.getElementById('btn-prev').disabled = quizState.index === 0;
+            document.getElementById('btn-next').textContent = quizState.index === total - 1 ? 'Қорытынды →' : 'Келесі →';
+
+            // Typeset question, options, and explanation cleanly
+            typesetMath(document.getElementById('view-quiz'));
+        }
+
+        function selectOption(optIdx) {
+            if (currentMode === 'practice' && quizState.answers[quizState.index] !== undefined) return;
+            quizState.answers[quizState.index] = optIdx;
+            renderQuestion();
+            renderNavigator();
+        }
+
+        function toggleBookmark() {
+            if (quizState.bookmarks.has(quizState.index)) quizState.bookmarks.delete(quizState.index);
+            else quizState.bookmarks.add(quizState.index);
+            renderQuestion();
+            renderNavigator();
+        }
+
+        function prevQuestion() {
+            if (quizState.index > 0) {
+                quizState.index--;
+                renderQuestion();
+                renderNavigator();
+            }
+        }
+
+        function nextQuestion() {
+            if (quizState.index < quizState.questions.length - 1) {
+                quizState.index++;
+                renderQuestion();
+                renderNavigator();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function renderNavigator() {
+            const nav = document.getElementById('quiz-navigator');
+            nav.innerHTML = '';
+            const answeredCount = Object.keys(quizState.answers).length;
+            document.getElementById('nav-answered-count').textContent = `${answeredCount}/${quizState.questions.length}`;
+
+            quizState.questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                const ans = quizState.answers[idx];
+                const isCurrent = idx === quizState.index;
+                const isFlagged = quizState.bookmarks.has(idx);
+
+                let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+                if (ans !== undefined) {
+                    if (currentMode === 'practice') {
+                        cls = ans === q.correctIndex ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+                    } else {
+                        cls = 'bg-indigo-500 text-white';
+                    }
+                }
+                if (isFlagged) cls += ' ring-2 ring-amber-400';
+                if (isCurrent) cls += ' ring-2 ring-offset-2 ring-indigo-600 dark:ring-offset-slate-900 scale-105';
+
+                btn.className = `h-9 rounded-xl text-xs font-bold transition ${cls}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    quizState.index = idx;
+                    renderQuestion();
+                    renderNavigator();
+                };
+                nav.appendChild(btn);
+            });
+        }
+
+        function confirmExitQuiz() {
+            showConfirmModal('Тесттен шығу', 'Басты бетке оралсаңыз, ағымдағы тест нәтижесі сақталмайды. Шығу керек пе?', () => goHome());
+        }
+
+        document.addEventListener('keydown', e => {
+            if (document.getElementById('view-quiz').classList.contains('hidden')) return;
+            if (!document.getElementById('modal-cheatsheet').classList.contains('hidden')) return;
+            const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4 };
+            if (e.key in keyMap) {
+                const idx = keyMap[e.key];
+                const q = quizState.questions[quizState.index];
+                if (idx < q.shuffledOpts.length) selectOption(idx);
+            } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+
+        /* =========================================================================
+           8. RESULTS & CONFETTI
+           ========================================================================= */
+        function finishQuiz() {
+            stopTimer();
+            const total = quizState.questions.length;
+            let correctCount = 0;
+            const catStats = {};
+
+            quizState.questions.forEach((q, idx) => {
+                const ans = quizState.answers[idx];
+                const isRight = ans === q.correctIndex;
+                if (!catStats[q.cat]) catStats[q.cat] = { right: 0, total: 0 };
+                catStats[q.cat].total++;
+
+                if (isRight) {
+                    correctCount++;
+                    catStats[q.cat].right++;
+                    userStats.streak++;
+                    userStats.wrongIds = userStats.wrongIds.filter(id => id !== q.id);
+                } else {
+                    userStats.streak = 0;
+                    if (!userStats.wrongIds.includes(q.id)) userStats.wrongIds.push(q.id);
+                }
+            });
+
+            const gainedXP = correctCount * 15;
+            userStats.completed += total;
+            userStats.correct += correctCount;
+            userStats.xp += gainedXP;
+            saveStats();
+            document.getElementById('header-xp').textContent = userStats.xp + ' XP';
+
+            const percent = Math.round((correctCount / total) * 100);
+            document.getElementById('res-score').textContent = `${correctCount}/${total}`;
+            document.getElementById('res-percent').textContent = `${percent}%`;
+            document.getElementById('res-time').textContent = formatTime(quizState.elapsedSec);
+            document.getElementById('res-xp').textContent = `+${gainedXP}`;
+
+            const emoji = document.getElementById('res-emoji');
+            const title = document.getElementById('res-title');
+            const sub = document.getElementById('res-subtitle');
+
+            if (percent >= 90) {
+                emoji.textContent = '🏆';
+                title.textContent = 'Керемет нәтиже!';
+                sub.textContent = 'Сіз емтиханға толықтай дайынсыз!';
+                launchConfetti();
+            } else if (percent >= 70) {
+                emoji.textContent = '🎉';
+                title.textContent = 'Өте жақсы!';
+                sub.textContent = 'Жақсы дайындық! Бірнеше сұрақты қайталап өтсеңіз 100% болады.';
+                launchConfetti();
+            } else {
+                emoji.textContent = '💪';
+                title.textContent = 'Жақсы талпыныс!';
+                sub.textContent = 'Қателермен жұмыс бөлімі арқылы қиын сұрақтарды қайталап шығыңыз.';
+            }
+
+            const breakdown = document.getElementById('res-breakdown');
+            breakdown.innerHTML = '';
+            Object.entries(catStats).forEach(([catId, s]) => {
+                const catObj = CATEGORIES.find(c => c.id === catId);
+                const p = Math.round((s.right / s.total) * 100);
+                breakdown.innerHTML += `
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-bold">
+                            <span>${catObj ? catObj.title : catId}</span>
+                            <span>${s.right}/${s.total} (${p}%)</span>
+                        </div>
+                        <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full ${p >= 70 ? 'bg-emerald-500' : 'bg-amber-500'} rounded-full" style="width:${p}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const reviewList = document.getElementById('res-review-list');
+            reviewList.innerHTML = '';
+            quizState.questions.forEach((q, idx) => {
+                const userIdx = quizState.answers[idx];
+                const isRight = userIdx === q.correctIndex;
+                const userText = userIdx !== undefined ? q.shuffledOpts[userIdx].text : 'Жауап берілмеді';
+                const correctText = q.shuffledOpts[q.correctIndex].text;
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-2xl border ${isRight ? 'border-emerald-200 bg-emerald-50/60 dark:border-emerald-500/30 dark:bg-emerald-500/10' : 'border-rose-200 bg-rose-50/60 dark:border-rose-500/30 dark:bg-rose-500/10'} text-sm space-y-1.5`;
+                item.innerHTML = `
+                    <p class="font-bold">${idx + 1}. ${q.q}</p>
+                    <p class="${isRight ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}"><b>Сіздің жауабыңыз:</b> ${userText}</p>
+                    ${!isRight ? `<p class="text-emerald-700 dark:text-emerald-300"><b>Дұрыс жауабы:</b> ${correctText}</p>` : ''}
+                    ${q.exp ? `<p class="text-xs text-slate-600 dark:text-slate-300 pt-1">💡 ${q.exp}</p>` : ''}
+                `;
+                reviewList.appendChild(item);
+            });
+
+            switchView('view-results');
+            typesetMath(reviewList);
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#06b6d4'];
+            const pieces = Array.from({ length: 120 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * -canvas.height,
+                r: Math.random() * 6 + 4,
+                c: colors[Math.floor(Math.random() * colors.length)],
+                vy: Math.random() * 4 + 2,
+                vx: Math.random() * 2 - 1
+            }));
+            let frames = 0;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    ctx.fillStyle = p.c;
+                    ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+                });
+                frames++;
+                if (frames < 180) requestAnimationFrame(draw);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            draw();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
+```
